@@ -4,7 +4,7 @@ import api from "../services/api";
 
 import Navbar from "../components/Navbar";
 import CreatePost from "../components/CreatePost";
-import PostCard from "../components/postCard";
+import PostCard from "../components/PostCard";
 import Comment from "../components/Comment"
 import { useAuth } from "../context/AuthContext";
 
