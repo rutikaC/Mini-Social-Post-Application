@@ -30,16 +30,17 @@ const Login = () => {
     e.preventDefault();
     setError("");
 
-
+    console.log("check login")
     if (!formData.email.trim() || !formData.password) {
       setError("Please enter your email and password.");
       return;
     }
 
+    console.log("check data")
     try {
       setLoading(true);
 
-    
+    console.log("isloaing");
       await login(formData);
       navigate("/");
     } catch (error) {
