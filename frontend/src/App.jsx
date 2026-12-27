@@ -1,14 +1,37 @@
 
-import './App.css'
+import { Routes, Route, Navigate } from "react-router-dom";
+
+import Home from "./pages/Home";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+
+import { useAuth } from "./context/AuthContext";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return <p>Loading...</p>;
+  }
 
   return (
-   <h1>
+    <Routes>
+      <Route
+        path="/"
+        element={user ? <Home /> : <Navigate to="/login" />}
+      />
 
-   </h1>
-  )
+      <Route
+        path="/login"
+        element={!user ? <Login /> : <Navigate to="/" />}
+      />
+
+      <Route
+        path="/register"
+        element={!user ? <Register /> : <Navigate to="/" />}
+      />
+    </Routes>
+  );
 }
 
-export default App
+export default App;

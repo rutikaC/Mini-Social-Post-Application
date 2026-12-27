@@ -43,7 +43,7 @@ const startServer = async() => {
 try {
         await connectDB();
     
-        app.listen(port, () =>{
+        app.listen(port, "0.0.0.0", () =>{
         console.log(`Server is runging on port ${port}`);
     })
 } catch (error) {
