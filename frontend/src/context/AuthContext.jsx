@@ -1,6 +1,6 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
-import api from "../services/api";
+import api from "../services/api.js";
 
 const AuthContext = createContext(null);
 
@@ -46,36 +46,28 @@ export const AuthProvider = ({ children }) => {
 
 // Login
 const login = async (formData) => {
+  console.log("1. Login request started");
+  console.log("2. API URL:", api.defaults.baseURL);
+
   try {
-    console.log("========== LOGIN STARTED ==========");
-    console.log("API Base URL:", api.defaults.baseURL);
-    console.log("Endpoint:", "/user/login");
+    console.log("3. Sending POST request...");
 
     const response = await api.post("/user/login", formData);
 
-    console.log("Login successful!");
-    console.log("Status:", response.status);
-    console.log("Response:", response.data);
+    console.log("4. Response received:", response.status);
+    console.log("5. Response data:", response.data);
 
     saveAuthData(response.data);
 
-    console.log("User saved:", response.data.user);
-    console.log("Authentication data saved successfully");
+    console.log("6. Auth data saved");
 
     return response.data;
 
   } catch (error) {
-    console.error("========== LOGIN FAILED ==========");
+    console.error("LOGIN ERROR:", error.message);
 
-    if (error.response) {
-      console.error("Status:", error.response.status);
-      console.error("Backend response:", error.response.data);
-    } else if (error.request) {
-      console.error("Request sent but no response received");
-      console.error("Error:", error.message);
-    } else {
-      console.error("Request setup error:", error.message);
-    }
+    console.error("Status:", error.response?.status);
+    console.error("Backend response:", error.response?.data);
 
     throw error;
   }
