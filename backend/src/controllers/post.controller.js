@@ -89,16 +89,16 @@ const getAllPosts = async (req, res) => {
     }
 };
 
+
 const likePost = async (req, res) => {
     try {
-        // get postId and userId
+        // postId and userId
         const { postId } = req.params;
         const userId = req.user.id;
 
-        // find post
+        //  find post
         const post = await Post.findById(postId);
 
-        // validate
         if (!post) {
             return res.status(404).json({
                 success: false,
@@ -106,7 +106,19 @@ const likePost = async (req, res) => {
             });
         }
 
-        // find login user
+        // arledyLiked post
+        const alreadyLiked = post.likes.some(
+            (like) => like.user.toString() === userId.toString()
+        );
+
+        if (alreadyLiked) {
+            return res.status(409).json({
+                success: false,
+                message: "You have already liked this post"
+            });
+        }
+
+        // check login user
         const user = await User.findById(userId);
 
         if (!user) {
@@ -116,14 +128,13 @@ const likePost = async (req, res) => {
             });
         }
 
-
-        // add like
+        //  add like
         post.likes.push({
             user: userId,
             username: user.username
         });
 
-        // save post
+        //  save post
         await post.save();
 
         // res
@@ -139,22 +150,23 @@ const likePost = async (req, res) => {
 
         return res.status(500).json({
             success: false,
-            message: "server Error"
+            message: "Server Error"
         });
     }
 };
 
+
 const addComment = async (req, res) => {
     try {
-        //  get postId
+        // post and userId
         const { postId } = req.params;
         const { text } = req.body;
         const userId = req.user.id;
 
-
-        //  validate comment
-        if (!text) {
+        // validate
+        if (!text ) {
             return res.status(400).json({
+                success: false,
                 message: "Comment cannot be empty"
             });
         }
@@ -164,11 +176,12 @@ const addComment = async (req, res) => {
 
         if (!post) {
             return res.status(404).json({
+                success: false,
                 message: "Post not found"
             });
         }
 
-        // find user
+        //login user
         const user = await User.findById(userId);
 
         if (!user) {
@@ -188,7 +201,9 @@ const addComment = async (req, res) => {
         // save post
         await post.save();
 
+        // res
         return res.status(201).json({
+            success: true,
             message: "Comment added successfully",
             comments: post.comments
         });
@@ -197,8 +212,10 @@ const addComment = async (req, res) => {
         console.log("Add comment error:", error);
 
         return res.status(500).json({
+            success: false,
             message: "Server Error"
         });
     }
 };
+
 export { createPost, getAllPosts, likePost, addComment };
