@@ -29,14 +29,19 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
-
+console.log("Login request started");
+    console.log("API URL:", api.defaults.baseURL);
+    console.log("Login endpoint:", "/user/login");
   
     if (!formData.email.trim() || !formData.password) {
       setError("Please enter your email and password.");
       return;
     }
-
-    console.log("check data")
+    
+console.log("Login response status:", response.status);
+    console.log("Login response data:", response.data);
+        console.log("Authentication data saved successfully");
+    
     try {
       setLoading(true);
 
@@ -44,7 +49,8 @@ const Login = () => {
       await login(formData);
       navigate("/");
     } catch (error) {
-       
+          console.error("Status:", error.response.status);
+      console.error("Backend message:", error.response.data);
       setError(
         error.response?.data?.message || "Login failed. Please try again."
       );

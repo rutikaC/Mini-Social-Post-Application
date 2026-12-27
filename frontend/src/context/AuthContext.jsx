@@ -44,14 +44,42 @@ export const AuthProvider = ({ children }) => {
     return response.data;
   };
 
-  // Login
-  const login = async (formData) => {
+// Login
+const login = async (formData) => {
+  try {
+    console.log("========== LOGIN STARTED ==========");
+    console.log("API Base URL:", api.defaults.baseURL);
+    console.log("Endpoint:", "/user/login");
+
     const response = await api.post("/user/login", formData);
+
+    console.log("Login successful!");
+    console.log("Status:", response.status);
+    console.log("Response:", response.data);
 
     saveAuthData(response.data);
 
+    console.log("User saved:", response.data.user);
+    console.log("Authentication data saved successfully");
+
     return response.data;
-  };
+
+  } catch (error) {
+    console.error("========== LOGIN FAILED ==========");
+
+    if (error.response) {
+      console.error("Status:", error.response.status);
+      console.error("Backend response:", error.response.data);
+    } else if (error.request) {
+      console.error("Request sent but no response received");
+      console.error("Error:", error.message);
+    } else {
+      console.error("Request setup error:", error.message);
+    }
+
+    throw error;
+  }
+};
 
   // Logout
   const logout = () => {
