@@ -28,31 +28,34 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    console.log("1. Login form submitted");
+
     setError("");
-console.log("Login request started");
-    console.log("API URL:", api.defaults.baseURL);
-    console.log("Login endpoint:", "/user/login");
-  
+
     if (!formData.email.trim() || !formData.password) {
       setError("Please enter your email and password.");
       return;
     }
-    
-console.log("Login response status:", response.status);
-    console.log("Login response data:", response.data);
-        console.log("Authentication data saved successfully");
-    
+
     try {
       setLoading(true);
 
-    
-      await login(formData);
+      console.log("2. Calling login function");
+
+      const result = await login(formData);
+
+      console.log("3. Login successful:", result?.message);
+
       navigate("/");
     } catch (error) {
-          console.error("Status:", error.response.status);
-      console.error("Backend message:", error.response.data);
+      console.error("Login failed:", error);
+      console.error("Backend response:", error.response?.data);
+
       setError(
-        error.response?.data?.message || "Login failed. Please try again."
+        error.response?.data?.message ||
+        error.message ||
+        "Login failed. Please try again."
       );
     } finally {
       setLoading(false);
@@ -62,7 +65,7 @@ console.log("Login response status:", response.status);
   return (
     <div className="auth-page">
       <div className="auth-card">
-        <Link to="/" className="auth-logo">
+        <Link to="/login" className="auth-logo">
           Social<span>Connect</span>
         </Link>
 
@@ -76,8 +79,10 @@ console.log("Login response status:", response.status);
         <form onSubmit={handleSubmit}>
           <div className="auth-input-group">
             <label htmlFor="email">Email Address</label>
+
             <div className="auth-input-wrapper">
               <Mail size={19} />
+
               <input
                 id="email"
                 type="email"
@@ -85,14 +90,17 @@ console.log("Login response status:", response.status);
                 placeholder="Enter your email"
                 value={formData.email}
                 onChange={handleChange}
+                required
               />
             </div>
           </div>
 
           <div className="auth-input-group">
             <label htmlFor="password">Password</label>
+
             <div className="auth-input-wrapper">
               <LockKeyhole size={19} />
+
               <input
                 id="password"
                 type="password"
@@ -100,18 +108,24 @@ console.log("Login response status:", response.status);
                 placeholder="Enter your password"
                 value={formData.password}
                 onChange={handleChange}
+                required
               />
             </div>
           </div>
 
-          <button className="auth-submit-btn" type="submit" disabled={loading}>
+          <button
+            className="auth-submit-btn"
+            type="submit"
+            disabled={loading}
+          >
             {loading ? "Logging in..." : "Login"}
             {!loading && <ArrowRight size={18} />}
           </button>
         </form>
 
         <p className="auth-footer">
-          Don't have an account? <Link to="/register">Create Account</Link>
+          Don't have an account?{" "}
+          <Link to="/register">Create Account</Link>
         </p>
       </div>
     </div>
